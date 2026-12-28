@@ -1,26 +1,20 @@
 # Signal CVE
 
-A clean, responsive vulnerability dashboard that brings recent CVE disclosures and the CISA Known Exploited Vulnerabilities catalog together.
+A personal CVE triage desk that organizes recent vulnerability records by practical urgency.
 
-## Features
+## Triage features
 
-- Recent disclosures from the public NIST NVD API (last 7 days by default)
-- CVSS severity summaries and per-record scores
-- CISA KEV flags to surface vulnerabilities known to be exploited in the wild
-- Search across CVE IDs, descriptions, products, and source publishers
-- Severity, timeframe, and KEV-only filters
-- CSV export of the current filtered results
-- Direct links to the NVD record for verification and remediation context
-- Responsive layout with graceful feed error handling
+- A review queue that excludes CVEs marked fixed or muted
+- Priority ordering that puts CISA known exploited vulnerabilities first, then sorts by CVSS score and publication date
+- Personal saved CVEs and review states for Review, Investigating, Fixed, and Muted
+- Browser local storage for saved items and triage states
+- Search, severity, publication date, sort controls, and CSV export
+- Responsive layout for desktop and mobile
+
+## Data and privacy
+
+The live feed comes from the public NIST NVD API, with exploited status matched from the CISA KEV catalog. Publisher attribution comes from each NVD record. Saved CVEs and review states stay in the current browser's local storage and are not synced between browsers. The hosted site itself is public.
 
 ## Run locally
 
-Open `index.html` in a browser. The dashboard uses public APIs directly and needs an internet connection. No API key or build step is required. The NVD service may rate limit rapid repeated requests; use the refresh control thoughtfully.
-
-## Sources
-
-- [NIST National Vulnerability Database API](https://nvd.nist.gov/developers/vulnerabilities)
-- [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
-- CVE publisher attribution is shown from each NVD record's `sourceIdentifier` field when available.
-
-This dashboard is an aggregation aid. Confirm affected versions and remediation guidance in the publisher's advisory before making operational decisions.
+Open `index.html` in a browser. Internet access is needed for the public feeds. No build step or API key is required.
