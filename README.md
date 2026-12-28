@@ -1,20 +1,22 @@
 # Signal CVE
 
-A personal CVE triage desk that organizes recent vulnerability records by practical urgency.
+A personal CVE triage desk that brings together recent records from multiple trusted sources and keeps the default queue short.
 
-## Triage features
+## Sources
 
-- A review queue that excludes CVEs marked fixed or muted
-- Priority ordering that puts CISA known exploited vulnerabilities first, then sorts by CVSS score and publication date
-- Personal saved CVEs and review states for Review, Investigating, Fixed, and Muted
-- Browser local storage for saved items and triage states
-- Search, severity, publication date, sort controls, and CSV export
-- Responsive layout for desktop and mobile
+- NIST NVD for CVE records, descriptions, affected products, and CVSS
+- GitHub's reviewed Global Security Advisories for additional open source advisories and package ranges
+- CISA Known Exploited Vulnerabilities catalog for confirmed exploitation
+- FIRST EPSS for the estimated probability of exploitation in the next 30 days
 
-## Data and privacy
+NVD and GitHub advisory records are merged by CVE ID. NVD remains the main record link. CISA KEV and FIRST EPSS add prioritization signals.
 
-The live feed comes from the public NIST NVD API, with exploited status matched from the CISA KEV catalog. Publisher attribution comes from each NVD record. Saved CVEs and review states stay in the current browser's local storage and are not synced between browsers. The hosted site itself is public.
+## Focus list
+
+The focus list includes CVEs confirmed in CISA KEV, critical CVEs, and high severity CVEs with EPSS of at least 10 percent or an EPSS percentile of at least 90. The full recent feed remains available under All CVEs. Items are sorted by confirmed exploitation, then EPSS, CVSS, and publication date.
+
+Personal saved CVEs and statuses stay in this browser's local storage. They do not sync between browsers. The hosted site is public.
 
 ## Run locally
 
-Open `index.html` in a browser. Internet access is needed for the public feeds. No build step or API key is required.
+Open `index.html` in a browser. Internet access is needed for the public feeds. No build step or API key is required. Public API availability and rate limits can affect refreshes.
